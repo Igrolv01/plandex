@@ -1,21 +1,76 @@
 {
-  "_leia_me": "Cada regra identifica produtos pelo ID do anúncio (MLB...) ou por palavras no título. Produtos que não casam com nenhuma regra recebem só o agradecimento.",
+  "_leia_me": "Cada regra identifica produtos pelo ID do anúncio (MLB...) ou por palavras no título. Produtos que não casam com nenhuma regra recebem só o agradecimento. Em 'opcoes', 'numero' é o número que aparece no canto da foto do anúncio: o comprador pode responder pelo nome ou pelo número. ATENÇÃO: as marcas abaixo são EXEMPLOS; troque pela sua lista real.",
   "regras": [
     {
       "nome": "Quadro Tampa de Barril",
       "ids_anuncio": [],
-      "palavras_no_titulo": ["tampa de barril", "tampa barril", "quadro barril"],
+      "palavras_no_titulo": [
+        "tampa de barril",
+        "tampa barril",
+        "quadro barril"
+      ],
       "requer_escolha": true,
       "o_que_escolher": "marca",
       "opcoes": [
-        { "nome": "Jack Daniel's", "apelidos": ["jack", "jack daniels", "jd"] },
-        { "nome": "Johnnie Walker", "apelidos": ["johnnie", "johnny walker", "jw"] },
-        { "nome": "Chivas Regal", "apelidos": ["chivas"] },
-        { "nome": "Jim Beam", "apelidos": ["jim beam", "beam"] },
-        { "nome": "Old Parr", "apelidos": ["old par", "parr"] },
-        { "nome": "Heineken", "apelidos": [] },
-        { "nome": "Brahma", "apelidos": [] },
-        { "nome": "Coca-Cola", "apelidos": ["coca", "coca cola"] }
+        {
+          "numero": 1,
+          "nome": "Jack Daniel's",
+          "apelidos": [
+            "jack",
+            "jack daniels",
+            "jd"
+          ]
+        },
+        {
+          "numero": 2,
+          "nome": "Johnnie Walker",
+          "apelidos": [
+            "johnnie",
+            "johnny walker",
+            "jw"
+          ]
+        },
+        {
+          "numero": 3,
+          "nome": "Chivas Regal",
+          "apelidos": [
+            "chivas"
+          ]
+        },
+        {
+          "numero": 4,
+          "nome": "Jim Beam",
+          "apelidos": [
+            "jim beam",
+            "beam"
+          ]
+        },
+        {
+          "numero": 5,
+          "nome": "Old Parr",
+          "apelidos": [
+            "old par",
+            "parr"
+          ]
+        },
+        {
+          "numero": 6,
+          "nome": "Heineken",
+          "apelidos": []
+        },
+        {
+          "numero": 7,
+          "nome": "Brahma",
+          "apelidos": []
+        },
+        {
+          "numero": 8,
+          "nome": "Coca-Cola",
+          "apelidos": [
+            "coca",
+            "coca cola"
+          ]
+        }
       ],
       "opcao_padrao_sem_resposta": "uma marca escolhida pela nossa equipe"
     }

@@ -5,7 +5,7 @@ Robô que conversa com o comprador logo depois da venda:
 1. **Lê o que foi comprado** (todos os itens do pedido, inclusive carrinhos com vários produtos).
 2. **Agradece de forma formal e humanizada**: usa o primeiro nome do comprador, "Bom dia / Boa tarde / Boa noite" pelo horário de Brasília, e alterna entre modelos de texto para não soar repetitivo.
 3. **Produtos com escolha** (ex.: *Quadro Tampa de Barril*, com várias marcas): na mesma mensagem pede a marca desejada e avisa que, **sem resposta em até 9h após a compra, o pedido será finalizado** e enviado com uma marca escolhida pela loja.
-4. **Lê a resposta do comprador**, reconhece a marca (mesmo escrita de jeitos diferentes: "jack", "JOHNNIE walker", "coca") e confirma. Para várias unidades aceita respostas como "2 chivas e 1 heineken".
+4. **Lê a resposta do comprador**, reconhece a marca pelo nome (mesmo escrito de jeitos diferentes: "jack", "JOHNNIE walker", "coca") ou pelo **número da foto do anúncio** ("a 5", "nº 12") e confirma. Para várias unidades aceita respostas como "2 chivas e 1 heineken".
 5. **Passado o prazo**, envia o aviso de finalização e registra no log qual pedido deve sair com a marca padrão.
 
 ## Exemplo de mensagens
@@ -47,14 +47,16 @@ Edite `config/produtos.json`. Cada regra reconhece o produto pelo **ID do anúnc
   "requer_escolha": true,
   "o_que_escolher": "marca",
   "opcoes": [
-    { "nome": "Jack Daniel's", "apelidos": ["jack", "jd"] },
-    { "nome": "Chivas Regal", "apelidos": ["chivas"] }
+    { "numero": 1, "nome": "Jack Daniel's", "apelidos": ["jack", "jd"] },
+    { "numero": 2, "nome": "Chivas Regal", "apelidos": ["chivas"] }
   ],
   "opcao_padrao_sem_resposta": "uma marca escolhida pela nossa equipe"
 }
 ```
 
 - Coloque **todas as marcas que você tem** em `opcoes` (os apelidos ajudam a entender respostas informais).
+- `numero` é o número que aparece no canto da foto do anúncio. O comprador pode responder pelo nome ("quero a chivas") ou pelo número ("a 2", "nº 2", "foto 2", "2 da 2" = duas unidades da opção 2).
+- **As marcas que vêm no arquivo são exemplos**: troque pela sua lista real, com os mesmos números das fotos.
 - Dá para criar outras regras do mesmo jeito (ex.: `"o_que_escolher": "cor"` ou `"modelo"`).
 - Produtos que não casam com nenhuma regra recebem só o agradecimento.
 

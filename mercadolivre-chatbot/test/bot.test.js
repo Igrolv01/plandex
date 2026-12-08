@@ -132,3 +132,37 @@ test('reconhecimento de marcas', () => {
   assert.deepEqual(encontrarOpcoes('quero jack daniels', opcoes), ["Jack Daniel's"]);
   assert.deepEqual(encontrarOpcoes('obrigada!', opcoes), []);
 });
+
+test('resposta pelo número da foto', () => {
+  const opcoes = carregarConfig({}).regras[0].opcoes; // 1 Jack, 2 Johnnie, 3 Chivas, 5 Old Parr, 8 Coca-Cola
+  assert.deepEqual(encontrarOpcoes('quero a número 3', opcoes), ['Chivas Regal']);
+  assert.deepEqual(encontrarOpcoes('nº 5', opcoes), ['Old Parr']);
+  assert.deepEqual(encontrarOpcoes('5', opcoes), ['Old Parr']);
+  assert.deepEqual(encontrarOpcoes('foto 1 e foto 8', opcoes), ["Jack Daniel's", 'Coca-Cola']);
+  assert.deepEqual(encontrarOpcoes('2 da 3', opcoes), ['Chivas Regal', 'Chivas Regal']);
+  assert.deepEqual(encontrarOpcoes('2 chivas e a 1', opcoes), ['Chivas Regal', 'Chivas Regal', "Jack Daniel's"]);
+  // números que não são de foto
+  assert.deepEqual(encontrarOpcoes('chego às 19:00, paguei R$ 50,00', opcoes), []);
+  assert.deepEqual(encontrarOpcoes('a 99', opcoes), []);
+});
+
+test('pedido avisa que pode responder pelo número e aceita a resposta', async () => {
+  const t = new Date('2026-12-08T13:00:00Z');
+  const { ml, bot, store, relogio } = montar({ 1: pedido({ id: 1, titulo: 'Quadro Tampa Barril', criado: t }) });
+  await bot.processarPedido(1);
+  assert.match(ml.enviadas[0].texto, /Vale o nome ou o número da foto do anúncio/);
+  relogio.t = new Date(t.getTime() + H);
+  ml.responder('1', 999, 'Boa tarde, quero o modelo 4', relogio.t);
+  await bot.rodada();
+  assert.deepEqual(store.get('1').escolhidas, ['Jim Beam']);
+});
+
+test('carrinho com 3 tampas e outro produto ainda cabe em uma mensagem', async () => {
+  const t = new Date('2026-12-08T13:00:00Z');
+  const a = pedido({ id: 1, pack_id: 5, titulo: 'Quadro Tampa Barril', quantidade: 3, criado: t });
+  const b = pedido({ id: 2, pack_id: 5, titulo: 'Caneca Personalizada Grande Porcelana', criado: t, itemId: 'MLB2' });
+  const { ml, bot } = montar({ 1: a, 2: b });
+  await bot.processarPedido(1);
+  assert.equal(ml.enviadas.length, 1);
+  assert.match(ml.enviadas[0].texto, /3 unidades/);
+});

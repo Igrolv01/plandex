@@ -1,4 +1,4 @@
-import { regraDoItem, encontrarOpcoes } from './marcas.js';
+import { regraDoItem, encontrarOpcoes, descreverOpcoes } from './marcas.js';
 import * as M from './mensagens.js';
 
 const HORA = 3_600_000;
@@ -62,7 +62,8 @@ export class Bot {
         rotulo: regra.nome || M.resumirTitulo(item.title, 35),
         quantidade: quantity || 1,
         oQue: regra.o_que_escolher || 'opção',
-        opcoes: regra.opcoes.map((o) => o.nome),
+        opcoes: descreverOpcoes(regra.opcoes),
+        temNumero: regra.opcoes.some((o) => o.numero != null),
         opcoesCompletas: regra.opcoes,
         padrao: regra.opcao_padrao_sem_resposta || 'a opção disponível em estoque',
       });
@@ -108,6 +109,7 @@ export class Bot {
         [curto, e.pedido, e.opcoes, e.aviso],
         [curto, e.pedidoSemLista, e.aviso],
         [curto, e2.pedidoSemLista, e2.aviso],
+        [M.agradecimento({ ...dadosObrigado, curto: 'minimo' }), e2.pedidoSemLista, e2.aviso],
       ];
       mensagens = tentativas.map((t) => M.montarMensagens(t)).find((m) => m.length === 1);
       mensagens ||= M.montarMensagens([obrigado, e.pedido, e.aviso, e.opcoes]);
@@ -169,7 +171,10 @@ export class Bot {
       });
     } else if (estado.naoEntendi < MAX_NAO_ENTENDI) {
       estado.naoEntendi++;
-      resposta = M.naoEntendi({ opcoes: [...new Set(estado.escolhas.flatMap((e) => e.opcoes))] });
+      resposta = M.naoEntendi({
+        opcoes: [...new Set(estado.escolhas.flatMap((e) => e.opcoes))],
+        temNumero: estado.escolhas.some((e) => e.temNumero),
+      });
     } else {
       this.log.warn(`Pedido ${packId}: comprador respondeu mas o bot não entendeu. Responda manualmente.`);
     }

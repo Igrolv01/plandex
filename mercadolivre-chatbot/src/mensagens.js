@@ -54,6 +54,7 @@ function abertura(nome, data) {
 
 export function agradecimento({ nome, produtos, loja, seed = 0, data = new Date(), curto = false }) {
   const produto = listar(produtos.map((p) => resumirTitulo(p)));
+  if (curto === 'minimo') return `${abertura(nome, data)} Muito obrigado pela sua compra!`;
   if (curto) return `${abertura(nome, data)} Muito obrigado pela sua compra de ${produto}!`;
   const modelo = AGRADECIMENTOS[Math.abs(seed) % AGRADECIMENTOS.length];
   return modelo({ ola: abertura(nome, data), produto, loja });
@@ -65,14 +66,17 @@ export function assinatura(loja) {
 
 export function pedidoDeEscolha({ escolhas, prazo, prazoHoras, citarProduto = true }) {
   const partes = escolhas.map((e) => {
-    const qtd = e.quantidade > 1 ? ` (são ${e.quantidade} unidades: pode escolher uma para cada)` : '';
+    const qtd = e.quantidade > 1 ? ` (${e.quantidade} unidades: pode ser uma para cada)` : '';
     const para = citarProduto ? ` para ${e.rotulo}` : '';
     return `a ${e.oQue} desejada${para}${qtd}`;
   });
+  const comoResponder = escolhas.some((e) => e.temNumero) ? ' Vale o nome ou o número da foto do anúncio.' : '';
   const opcoes = [...new Set(escolhas.flatMap((e) => e.opcoes))];
   return {
-    pedido: `Por favor, responda esta mensagem informando ${listar(partes)}.`,
-    pedidoSemLista: `Por favor, responda esta mensagem informando ${listar(partes)}, conforme as opções do anúncio.`,
+    pedido: `Por favor, responda esta mensagem informando ${listar(partes)}.${comoResponder}`,
+    pedidoSemLista: comoResponder
+      ? `Por favor, responda informando ${listar(partes)}.${comoResponder}`
+      : `Por favor, responda informando ${listar(partes)}, conforme as opções do anúncio.`,
     opcoes: `Opções: ${opcoes.join(', ')}.`,
     aviso: `Atenção: sem resposta em até ${prazoHoras}h após a compra (até ${formatarPrazo(prazo)}), o pedido será finalizado e enviado com ${escolhas[0].padrao}.`,
   };
@@ -86,8 +90,13 @@ export function escolhaParcial({ escolhidas, faltam }) {
   return `Obrigado! Já anotamos: ${listar(escolhidas)}. Ainda ${faltam === 1 ? 'falta 1 escolha' : `faltam ${faltam} escolhas`}. Pode nos informar, por favor?`;
 }
 
-export function naoEntendi({ opcoes }) {
-  return `Desculpe, não conseguimos identificar a opção na sua mensagem. Poderia responder com uma destas? ${opcoes.join(', ')}.`;
+export function naoEntendi({ opcoes, temNumero = false }) {
+  const inicio = 'Desculpe, não conseguimos identificar a opção na sua mensagem.';
+  const comLista = `${inicio} Poderia responder com uma destas? ${opcoes.join(', ')}.`;
+  if (comLista.length <= LIMITE_CARACTERES) return comLista;
+  return temNumero
+    ? `${inicio} Poderia responder com o nome da marca ou com o número que aparece no canto da foto do anúncio? Exemplo: "quero a número 5".`
+    : `${inicio} Poderia responder com o nome exatamente como aparece nas opções do anúncio?`;
 }
 
 export function prazoEncerrado({ nome, prazoHoras, padrao, loja }) {
