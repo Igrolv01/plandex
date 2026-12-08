@@ -1,0 +1,13 @@
+{
+  "name": "mercadolivre-chatbot",
+  "version": "1.0.0",
+  "description": "Chatbot de pós-venda para o Mercado Livre: agradecimento humanizado e pedido de escolha de marca com prazo",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "simular": "node src/simular.js",
+    "test": "node --test test/*.test.js"
+  }
+}

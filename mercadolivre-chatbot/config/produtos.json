@@ -1,0 +1,23 @@
+{
+  "_leia_me": "Cada regra identifica produtos pelo ID do anúncio (MLB...) ou por palavras no título. Produtos que não casam com nenhuma regra recebem só o agradecimento.",
+  "regras": [
+    {
+      "nome": "Quadro Tampa de Barril",
+      "ids_anuncio": [],
+      "palavras_no_titulo": ["tampa de barril", "tampa barril", "quadro barril"],
+      "requer_escolha": true,
+      "o_que_escolher": "marca",
+      "opcoes": [
+        { "nome": "Jack Daniel's", "apelidos": ["jack", "jack daniels", "jd"] },
+        { "nome": "Johnnie Walker", "apelidos": ["johnnie", "johnny walker", "jw"] },
+        { "nome": "Chivas Regal", "apelidos": ["chivas"] },
+        { "nome": "Jim Beam", "apelidos": ["jim beam", "beam"] },
+        { "nome": "Old Parr", "apelidos": ["old par", "parr"] },
+        { "nome": "Heineken", "apelidos": [] },
+        { "nome": "Brahma", "apelidos": [] },
+        { "nome": "Coca-Cola", "apelidos": ["coca", "coca cola"] }
+      ],
+      "opcao_padrao_sem_resposta": "uma marca escolhida pela nossa equipe"
+    }
+  ]
+}
